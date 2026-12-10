@@ -1,9 +1,13 @@
-# Windows PowerShell 5.1. Run from any working directory.
+﻿# Windows PowerShell 5.1. Run from any working directory.
 [CmdletBinding()]
 param([switch]$VerifyLayout)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
-$root = $PSScriptRoot
+$root = [IO.Path]::GetFullPath($PSScriptRoot)
+function Assert-ProjectPath([string]$Path) {
+    $resolved = [IO.Path]::GetFullPath($Path)
+    if (-not $resolved.StartsWith($root.TrimEnd('\') + '\', [StringComparison]::OrdinalIgnoreCase)) { throw "Path outside project: $resolved" }
+}
 $utf8 = New-Object System.Text.UTF8Encoding($false)
 Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
@@ -33,7 +37,7 @@ function Check-Zip([string]$Path, [string[]]$Required) {
 }
 function Invoke-SelfTest([string]$Exe, [string]$Mode) {
     Write-Host "Running $Mode ..."
-    $process = Start-Process -FilePath $Exe -ArgumentList $Mode -WorkingDirectory (Split-Path -Parent $Exe) -PassThru
+    $process = Start-Process -FilePath $Exe -ArgumentList $Mode -WorkingDirectory (Split-Path -Parent $Exe) -WindowStyle Hidden -PassThru
     try {
         if (-not $process.WaitForExit(180000)) {
             $process.Kill(); $process.WaitForExit(); throw "Self-test timed out: $Mode"
@@ -68,6 +72,7 @@ $upload = Join-Path $stage 'upload'
 $sourceName = "CursorAura-v$version-source.zip"
 $portableName = "CursorAura-v$version-portable.zip"
 $sourceUrl = "https://github.com/bryobryo/CursorAura/releases/download/v$version/$sourceName"
+foreach ($path in @($out,$stage,$source,$portable,$upload)) { Assert-ProjectPath $path }
 
 try {
     foreach ($dir in @($source,$portable,$upload)) { New-Item -ItemType Directory -Path $dir -Force | Out-Null }
@@ -154,11 +159,14 @@ $sourceUrl
     } finally { $zip.Dispose() }
     $generated = Get-Content -LiteralPath (Join-Path $upload 'latest.json') -Raw | ConvertFrom-Json
     if ($generated.version -ne $version -or $generated.sha256 -ne $hash -or $generated.size -ne $asset.Length) { throw 'Generated update manifest mismatch.' }
+    Assert-ProjectPath $upload; Assert-ProjectPath $out
     Move-Item -LiteralPath $upload -Destination $out
     Write-Host "`nRelease prepared: $out" -ForegroundColor Green
     Get-ChildItem -LiteralPath $out -File | Select-Object Name,Length | Format-Table -AutoSize
     Write-Host "GitHub Release tag: v$version"
     Write-Host 'Upload all four files as assets of the same release. Publish only after license and smoke-test review.'
 } finally {
+    Assert-ProjectPath $stage
+    if ((Split-Path -Leaf $stage) -notlike '.release-stage-*') { throw 'Invalid cleanup directory.' }
     if (Test-Path -LiteralPath $stage) { Remove-Item -LiteralPath $stage -Recurse -Force }
 }
