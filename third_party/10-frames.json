@@ -1,0 +1,262 @@
+[
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/modern/left_ptr.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      28,
+      8
+    ],
+    "sha256": "3c296c86a5ff5976534a22a21cd6e3caf2b27dc83c8bd9de70183102b77c651c"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/shared/xterm.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "c67f4ea2443e85a72fa80d85314cfc94da5e8ea3f990909790e901c87b37f1ad"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/shared/wait/wait-01.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "8ed8d8c2950bd07337df295464b91a4cc8975bb9eb7b2ed391997e81965eacdf"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/shared/crosshair.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "15b765e96aaca84ac09a10596c9a3cb58d80675011e42928ecacb80c17670935"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/modern/right_ptr.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      102,
+      8
+    ],
+    "sha256": "e1877717712df325724425588b43be772830fbea7bf49c52674304867ca439ee"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/modern-arrow/bd_double_arrow.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "27465041cdf79ffa2f9a2c1585579bd265782d7471f659e092fea92d661725b3"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/modern-arrow/fd_double_arrow.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "e818cf5d5b3100060efb44628f1252f227843c062b49e03bd2e75a2f28bf76d7"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/modern-arrow/sb_h_double_arrow.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "bb7248ca455204c8de487bc25c7efb3adc56fdcd46c6f77eebdfd2d01ce42d72"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/modern-arrow/sb_v_double_arrow.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "548dc9b98c3eb3d55ef9a0b0326ce577be8285615c26d3912730ae1be86e5eae"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/modern-arrow/move.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "485c29e14c3f48dc762dc02cd06b7929eb82b329cda64b55f2ab21a6cf30ea7b"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/modern/circle.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      28,
+      8
+    ],
+    "sha256": "e8433e69e533c4c76438824e263a7a8f2b8a05af9fc69d062d331e903e609a55"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/hand/hand2.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      57,
+      9
+    ],
+    "sha256": "48cfcce969cac3830a368bb7309a2bf80399eb28b7d76281e25ce59c70be7880"
+  },
+  {
+    "source": "Bibata-Modern-Classic: svg/groups/modern/left_ptr_watch/left_ptr_watch-01.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      28,
+      8
+    ],
+    "sha256": "9fe07dc5e74a957a487366b633430949693d628576eed7ac42f3d473d0451701"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/modern/left_ptr.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      28,
+      8
+    ],
+    "sha256": "72f834fef27369c46bb1156c073117fc75f3a39a315abec15fe6ae523bc41403"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/shared/xterm.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "83ab88bce90b080a4a8c4bb56aa6f4da172a6b43c1937dc7400d9720bd025765"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/shared/wait/wait-01.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "fac2ea76cc019153b8ec3adf92fad4dcd8ec9419ceddf8af9f109da52b0f717d"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/shared/crosshair.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "b9a32def7dcfd44886731406d3643209580a3e0871276b49cbc625398d0c7723"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/modern/right_ptr.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      102,
+      8
+    ],
+    "sha256": "be8b40f0c68c8909526aefab2cb3e78a15d154078c25af90c93cbdeff5a690e4"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/modern-arrow/bd_double_arrow.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "f7ad65c4fdcddcc1cb0dda4813149acfd2afc9ab89f3e5cea727e27e3f08e9be"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/modern-arrow/fd_double_arrow.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "445a2eb55cc525a312dd3f315ed93fafe41301baffb11d519c16f89851974fb2"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/modern-arrow/sb_h_double_arrow.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "531eeb52d249625d4ce4b68d76e7d36cd6ce7981257ea7929d9d92de59b55df9"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/modern-arrow/sb_v_double_arrow.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "7037ff271df86b1430e2c66adab07153da10818b52423bf8501934f4ef6741c4"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/modern-arrow/move.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      64,
+      64
+    ],
+    "sha256": "764dd0ac83e17626a11443f89da1c19be509d07d2b76468b2cb60bb8b807bfe1"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/modern/circle.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      28,
+      8
+    ],
+    "sha256": "e226756e4b45a5168b230c6324e81024c5e3e0d68686cd62b4cde682e0667e75"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/hand/hand2.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      57,
+      9
+    ],
+    "sha256": "b32d92b958a2455e7fb78ef0aecad8e48ca969e12490cd3258d49eceee7b85b5"
+  },
+  {
+    "source": "Bibata-Modern-Ice: svg/groups/modern/left_ptr_watch/left_ptr_watch-01.svg",
+    "width": 128,
+    "height": 128,
+    "hotspot": [
+      28,
+      8
+    ],
+    "sha256": "9035ea296ba9c345ec2ed5aed5107a223a609ab6b33c0854fafed09a9107e9a8"
+  }
+]

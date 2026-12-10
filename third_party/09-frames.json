@@ -1,0 +1,262 @@
+[
+  {
+    "source": "cursors/Breeze/Breeze/cursors/default",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      12,
+      12
+    ],
+    "sha256": "0fc8893b51d334fbb469165a78f5e978d0a765caf16429237021f3750c3c42f5"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/text",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "623ff7384fee7c6f03c6c3da15d5d9ecfa5dffad11af880c5a8778423530633e"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/wait",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      45
+    ],
+    "sha256": "55c62c24253001b2b863374253d115810ad96e001d3a8cc05e3e34552927d4ae"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/crosshair",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      52,
+      52
+    ],
+    "sha256": "b7d9df46cf63c4acc268119db9ea576ef5e9fec889b2fd0beb6f8e45030a5b3f"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/up-arrow",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      46,
+      13
+    ],
+    "sha256": "d43074f7099fc48348163fa95ca741a7bf444ab8e4a2dbe1d0ef0ef4231bdd0b"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/size_fdiag",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "a0e58fc4de7a375e0322ee6831c2daa9b74f60a4f8846dc1ef161de9584ee45f"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/size_bdiag",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "04cba3afc2b6645b872c3433010b1282be5cefe5507de920e6e410532cdf9072"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/size_hor",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "eb020ae06597e9c9b06bde96db3d247f3ff8b2ce392c45e80f298ff0a0821e9c"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/size_ver",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "896c03da6f2ebc995290af6ac50f565eb7d4a0c2defbaca7e226ff83c8fbd41a"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/fleur",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      46,
+      46
+    ],
+    "sha256": "ca418d56e4f803ab43e475530bc30cebefad91b824ed7e838221ebba4e488b6d"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/not-allowed",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      45
+    ],
+    "sha256": "5a06d8fc7ce35112fc1811d41b067ec9929b98687fa427854c978862b9798d76"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/pointer",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      12
+    ],
+    "sha256": "3121c94cbfbc7c1b10e0f76b0fdb46e96ac3da8dd589668227ec547984fbc355"
+  },
+  {
+    "source": "cursors/Breeze/Breeze/cursors/progress",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      12,
+      12
+    ],
+    "sha256": "f6c7857f66718d3b6fd80523c822db308b417c7dc07296956e47d5184fdb3db9"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/default",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      12,
+      12
+    ],
+    "sha256": "ee839d77c0d0f7c57fdedc12d395fa47414455af265147a13dc27a7d58644ba3"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/text",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "2dbdd6854fd2b888448cb8c0b058f17d67fe0d424d420bfb989ff49bf3831646"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/wait",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      45
+    ],
+    "sha256": "3ed2bfd0e48f74162374bb26ac5c27412b97ef1b07e25f4c75c60a5dc40b9f75"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/crosshair",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      52,
+      52
+    ],
+    "sha256": "1ffee73da24d9155ee84b2ec7a67b0eae95caa9b56c2de4c46f0e5fb2d96a3e4"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/up-arrow",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      46,
+      13
+    ],
+    "sha256": "46861fa2b1dfc40f5dd199d0606c7d373e29f607f34a654c57920d2b05473b10"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/size_fdiag",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "99dbd1cf489be9caa2bdcca180f82d666d8811f71a3259b67d85fb6cded7f1e0"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/size_bdiag",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "5d8dab38e630b8a336574cc046e4ecf50f56d0bccc60367073bf3f65cbb436c2"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/size_hor",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "b96d8d612f9f948cee6d65a18a9d8a93342ddfb7d22d5939e6347448232e071e"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/size_ver",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      46
+    ],
+    "sha256": "a7c96c39daed6f57a0f356e098cbc31abfff0f42a8e0c1df18a949de103e581d"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/fleur",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      46,
+      46
+    ],
+    "sha256": "dd2efa14880e62c6d4fadb9868fcf6b274eb8a103e597808645ec29d0be8a1d1"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/not-allowed",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      45
+    ],
+    "sha256": "7a2d5f736d0278f2d9ef5e545b7fd450bba69b7ce9640b26e562a2d0d9043904"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/pointer",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      49,
+      12
+    ],
+    "sha256": "34fdbcc5b1546a9c93d4283c62769b2fbc4e893b00d4a7b1223a56b3a94a39d2"
+  },
+  {
+    "source": "cursors/Breeze_Light/Breeze_Light/cursors/progress",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      12,
+      12
+    ],
+    "sha256": "c9ea367b3de085018c5b3cf88c242149226d48393b28bae10f48e46d37ea165e"
+  }
+]

@@ -1,0 +1,18 @@
+CursorAura - https://github.com/bryobryo/CursorAura
+
+The MIT license in LICENSE covers the original CursorAura application code,
+original artwork, project scripts and documentation to the extent owned by
+its contributors. It does not relicense third-party cursor artwork or
+associated source, configuration and generated resources.
+
+Third-party resources: Capitaine (07), Adwaita (08), Breeze (09), Bibata (10).
+See assets/*-notice.txt and third_party/ for upstream copyright notices,
+license texts, source material, provenance and conversion details. The
+portable package includes the resource notices in licenses/. The application
+also includes those notices in its embedded resource packs.
+
+Distribution of an executable containing third-party resources must comply
+with the applicable upstream license terms. The MIT license for original
+code is not a statement that the entire combined executable is MIT-only.
+Review the combined distribution and corresponding-source requirements
+before public release.

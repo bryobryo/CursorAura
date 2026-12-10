@@ -1,0 +1,10 @@
+*.exe
+*.bak
+release-v*/
+.cursoraura-update-*/
+preview.png
+
+.release-stage-*/
+.vs/
+bin/
+obj/

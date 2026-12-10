@@ -1,0 +1,262 @@
+[
+  {
+    "source": "src/svg/dark/default.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      16,
+      8
+    ],
+    "sha256": "c9266d7419981672b431717495a6fe5f91c461e6bacf66ae4fa339aee06a98c8"
+  },
+  {
+    "source": "src/svg/dark/text.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "71330887ad2e23345052af10f1b598fbc5c2416fd2416f6fe6572199fd6fbc8e"
+  },
+  {
+    "source": "src/svg/dark/wait-00.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "6a5e23027ab5a2a86fe359a3ed9203be6331ed53aa7e6df6ba13c00c3018b875"
+  },
+  {
+    "source": "src/svg/dark/crosshair.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "9a9131359c39a8269b57631978cf0137d051cc043a6ef02faf9adf3a2edb9e86"
+  },
+  {
+    "source": "src/svg/dark/up-arrow.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      16
+    ],
+    "sha256": "8db66fc71918d3124be4df25a3bc86329a7c50dffc994431f0a166aca48f563d"
+  },
+  {
+    "source": "src/svg/dark/size_fdiag.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "420925979a1c8ce5b56d3affef5499eb61e2614f82a07d5b22cda2b6209d98a6"
+  },
+  {
+    "source": "src/svg/dark/size_bdiag.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "0163430d02862874d479c6c75efdfdfc2ccbc7ba3ceb094896330da107bbee97"
+  },
+  {
+    "source": "src/svg/dark/size_hor.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "84c657fdc589e32edaf070d95a1f52381cb92916723faceae89c9313e2d8bf5c"
+  },
+  {
+    "source": "src/svg/dark/size_ver.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "2cd4b1882e3294e0a155b991b01f580de23a29612c5aff4043907028bf75d9ce"
+  },
+  {
+    "source": "src/svg/dark/fleur.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "3247d92906b9d88fda78003d37610af5290f0035686544257b28546885db28a7"
+  },
+  {
+    "source": "src/svg/dark/not-allowed.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "7d133c1f52d6b1fe520f5e25a8134ee3df3c07f7fd74baf7a8509be6886f0ffd"
+  },
+  {
+    "source": "src/svg/dark/pointer.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      24
+    ],
+    "sha256": "47e00ecaea0f6b248d2d102fb44fc2fcae09ac19697aaf6458227baeee0f54fc"
+  },
+  {
+    "source": "src/svg/dark/progress-00.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      16,
+      8
+    ],
+    "sha256": "2151d56c16daccb444bf358ba3c89aa35a2dda14f3ece6e3a5e8ae5643536343"
+  },
+  {
+    "source": "src/svg/light/default.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      16,
+      8
+    ],
+    "sha256": "757d15054c48670172b5500feef344a84a03af954a106ee92972462435da9d30"
+  },
+  {
+    "source": "src/svg/light/text.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "5adccdecbf83dcb7fce14a48421a2b3da6a8b2c543fac572ad5276ea9c4a14ec"
+  },
+  {
+    "source": "src/svg/light/wait-00.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "08f5f9a837efabde0722c871aca4fe34f787be4a7fdc22e316cd3498c9e8edc7"
+  },
+  {
+    "source": "src/svg/light/crosshair.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "184cdb9293f3dd959a0ea6e291dccc0d96fc56de124aafb88c48799c46cc1634"
+  },
+  {
+    "source": "src/svg/light/up-arrow.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      16
+    ],
+    "sha256": "08055fd42dc01b9e61231a31c7812f1131820e18508d0372d3863ee83d40a0f1"
+  },
+  {
+    "source": "src/svg/light/size_fdiag.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "6404ce2a330c734ac598e00f243d0fb242bea14e528569236563ddd7d97804a2"
+  },
+  {
+    "source": "src/svg/light/size_bdiag.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "45cda8d4e32231b5f8543c17d0dbb7a0133b167595c7794fc3269a4690b69d90"
+  },
+  {
+    "source": "src/svg/light/size_hor.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "6d175fda8dd1bb2c1f400d2cba9b80a8b57e80b185b202fb6436d71e3f989380"
+  },
+  {
+    "source": "src/svg/light/size_ver.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "07a8ad93cc01cb303ed3d424a68cd30d6b51f553e0cc1d9c9670da24ae74f58f"
+  },
+  {
+    "source": "src/svg/light/fleur.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "faf90114ef0afb7e17387653672082f9f80b503e049353790c2cb712c04869f7"
+  },
+  {
+    "source": "src/svg/light/not-allowed.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      48
+    ],
+    "sha256": "4e2af8bfb98bf208190d9c71fce7e376801bd87ce738f9c4760443f723fc208d"
+  },
+  {
+    "source": "src/svg/light/pointer.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      48,
+      24
+    ],
+    "sha256": "24bf7b8cb9176fe8c1e44ea4c08f9c6f453cfeb123d2e5e60305b366a0a96a00"
+  },
+  {
+    "source": "src/svg/light/progress-00.svg",
+    "width": 96,
+    "height": 96,
+    "hotspot": [
+      16,
+      8
+    ],
+    "sha256": "e6f94a4d83954e50f9036dfbd89ce61e53d1d9ee7d316b2b6f915abf78afa767"
+  }
+]
