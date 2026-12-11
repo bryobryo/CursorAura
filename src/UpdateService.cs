@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using System.IO;
 using System.Net;
@@ -9,9 +9,9 @@ using System.Xml;
 using System.Security.Cryptography;
 using System.Reflection;
 
-[assembly: AssemblyVersion("0.10.1.0")]
-[assembly: AssemblyFileVersion("0.10.1.0")]
-[assembly: AssemblyInformationalVersion("0.10.1")]
+[assembly: AssemblyVersion("0.10.2.0")]
+[assembly: AssemblyFileVersion("0.10.2.0")]
+[assembly: AssemblyInformationalVersion("0.10.2")]
 [assembly: AssemblyTitle("CursorAura")]
 [assembly: AssemblyProduct("CursorAura")]
 
@@ -42,13 +42,14 @@ sealed class UpdatePreferences
 }
 sealed class UpdateManifest
 {
-    public string Version, Sha256;
+    public string Version, Sha256, PackageName;
+    public bool IsZip {get{return PackageName!=null;}}
     public long Size;
     public bool CanInstall {get{return !string.IsNullOrEmpty(Sha256)&&Size>0;}}
 }
 static class UpdateService
 {
-    public const string CurrentVersion="0.10.1";
+    public const string CurrentVersion="0.10.2";
     public const string Repository="bryobryo/CursorAura";
     public const string ReleasePage="https://github.com/"+Repository+"/releases/latest";
     public const string ManifestUrl=ReleasePage+"/download/latest.json";
@@ -67,21 +68,28 @@ static class UpdateService
     public static UpdateManifest ParseManifest(string json){
         var parser=new JavaScriptSerializer{MaxJsonLength=MaxManifest,RecursionLimit=16};
         var document=parser.Deserialize<Dictionary<string,object>>(json);
-        object version,hash,size;
+        object version,hash,size,package;
         if(document==null||!document.TryGetValue("version",out version)||!(version is string))throw new InvalidDataException("latest.json 缺少字符串 version 字段。");
         var v=ParseVersion((string)version);
         if(v.Revision!=0)throw new InvalidDataException("发布版本须为三段数字。");
         var manifest=new UpdateManifest{Version=v.ToString(3)};
+        // Nested package metadata lets pre-ZIP clients offer a manual upgrade instead of fetching an EXE with a ZIP hash.
+        if(document.TryGetValue("package",out package)){
+            var metadata=package as Dictionary<string,object>;object name;
+            if(metadata==null||!metadata.TryGetValue("asset",out name)||!(name is string)||(string)name!=PortableName(manifest.Version))throw new InvalidDataException("ZIP 更新文件名无效。");
+            manifest.PackageName=(string)name;document=metadata;
+        }
         // Older version-only manifests may still be checked but cannot be installed.
         bool hasHash=document.TryGetValue("sha256",out hash),hasSize=document.TryGetValue("size",out size);
-        if(!hasHash&&!hasSize)return manifest;
+        if(!hasHash&&!hasSize&&!manifest.IsZip)return manifest;
         if(!hasHash||!hasSize||!(hash is string)||!ValidHash((string)hash)||!(size is int||size is long))throw new InvalidDataException("更新文件校验信息无效。");
         long length=Convert.ToInt64(size);
         if(length<=0||length>MaxAsset)throw new InvalidDataException("更新文件大小无效。");
         manifest.Sha256=((string)hash).ToLowerInvariant();manifest.Size=length;return manifest;
     }
+    public static string PortableName(string version){return "CursorAura-v"+ParseVersion(version).ToString(3)+"-portable.zip";}
     public static string AssetUrl(UpdateManifest manifest){
-        return "https://github.com/"+Repository+"/releases/download/v"+ParseVersion(manifest.Version).ToString(3)+"/"+AssetName;
+        return "https://github.com/"+Repository+"/releases/download/v"+ParseVersion(manifest.Version).ToString(3)+"/"+(manifest.IsZip?PortableName(manifest.Version):AssetName);
     }
     public static bool AllowedUri(Uri uri){
         return uri!=null&&uri.Scheme==Uri.UriSchemeHttps&&uri.Port==443&&uri.UserInfo.Length==0&&
@@ -122,9 +130,13 @@ static class UpdateService
         if(new FileInfo(path).Length!=manifest.Size)throw new InvalidDataException("更新文件大小不一致。");
         string actual;using(var sha=SHA256.Create())using(var input=File.OpenRead(path))actual=BitConverter.ToString(sha.ComputeHash(input)).Replace("-","");
         if(!actual.Equals(manifest.Sha256,StringComparison.OrdinalIgnoreCase))throw new InvalidDataException("SHA-256 校验失败，未安装更新。");
+        if(manifest.IsZip)return;
+        VerifyExecutable(path,manifest.Version);
+    }
+    public static void VerifyExecutable(string path,string version){
         // Read assembly metadata, not execute the downloaded program.
         var assembly=AssemblyName.GetAssemblyName(path);
-        if(!assembly.Name.Equals("CursorAura",StringComparison.Ordinal)||!assembly.Version.Equals(ParseVersion(manifest.Version)))throw new InvalidDataException("更新文件的程序集名称或版本不一致。");
+        if(!assembly.Name.Equals("CursorAura",StringComparison.Ordinal)||!assembly.Version.Equals(ParseVersion(version)))throw new InvalidDataException("更新文件的程序集名称或版本不一致。");
     }
     public static void Download(UpdateManifest manifest,string path,Action<long> progress){
         if(!manifest.CanInstall||ParseVersion(manifest.Version).CompareTo(ParseVersion(CurrentVersion))<=0)throw new InvalidDataException("更新不可安装。");

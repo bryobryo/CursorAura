@@ -69,9 +69,8 @@ $stage = Join-Path $root ('.release-stage-' + [Guid]::NewGuid().ToString('N'))
 $source = Join-Path $stage 'source'
 $portable = Join-Path $stage 'portable'
 $upload = Join-Path $stage 'upload'
-$sourceName = "CursorAura-v$version-source.zip"
 $portableName = "CursorAura-v$version-portable.zip"
-$sourceUrl = "https://github.com/bryobryo/CursorAura/releases/download/v$version/$sourceName"
+$sourceUrl = "https://github.com/bryobryo/CursorAura/tree/v$version"
 foreach ($path in @($out,$stage,$source,$portable,$upload)) { Assert-ProjectPath $path }
 
 try {
@@ -117,13 +116,11 @@ try {
     Invoke-SelfTest $exe '--self-test-assets'
     if ($VerifyLayout) { Invoke-SelfTest $exe '--self-test-layout' }
 
-    $releaseExe = Join-Path $upload 'CursorAura.exe'
+    $releaseExe = Join-Path $stage 'CursorAura.exe'
     Copy-Item -LiteralPath $exe -Destination $releaseExe
     $asset = Get-Item -LiteralPath $releaseExe
     if ($asset.Length -le 0 -or $asset.Length -gt 64MB) { throw 'EXE outside updater size limit.' }
-    $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $releaseExe).Hash.ToLowerInvariant()
-    $manifest = [ordered]@{ version = $version; sha256 = $hash; size = $asset.Length }
-    Write-Utf8 (Join-Path $upload 'latest.json') (($manifest | ConvertTo-Json) + "`r`n")
+    $exeHash = (Get-FileHash -Algorithm SHA256 -LiteralPath $releaseExe).Hash.ToLowerInvariant()
 
     # User package: retain the runtime config and emergency restore helper.
     Copy-Item -LiteralPath $releaseExe -Destination $portable
@@ -145,26 +142,27 @@ Third-party notices are in licenses/. Matching source and resource files:
 $sourceUrl
 "@
     New-Zip $portable (Join-Path $upload $portableName)
-    # Remove build output from source archive, not from the developer's project.
-    Remove-Item -LiteralPath $exe
-    New-Zip $source (Join-Path $upload $sourceName)
+    $package = Get-Item -LiteralPath (Join-Path $upload $portableName)
+    if ($package.Length -le 0 -or $package.Length -gt 64MB) { throw 'ZIP outside updater size limit.' }
+    $hash = (Get-FileHash -Algorithm SHA256 -LiteralPath $package.FullName).Hash.ToLowerInvariant()
+    $manifest = [ordered]@{ version = $version; package = [ordered]@{ asset = $portableName; sha256 = $hash; size = $package.Length } }
+    Write-Utf8 (Join-Path $upload 'latest.json') (($manifest | ConvertTo-Json -Depth 4) + "`r`n")
     Check-Zip (Join-Path $upload $portableName) @('CursorAura.exe','CursorAura.exe.config','Restore-Cursor.cmd','README.txt','LICENSE','NOTICE','licenses/07-notice.txt','licenses/08-notice.txt','licenses/09-notice.txt','licenses/10-notice.txt')
-    Check-Zip (Join-Path $upload $sourceName) @('src/UpdateService.cs','src/app.manifest','LICENSE','NOTICE','build.ps1','Prepare-Release.ps1','Build-Release.cmd','assets/07.bin','assets/08.bin','assets/09.bin','assets/10.bin','third_party/GPL-3.txt','tools/import_upstream.py')
-    # Verify the portable EXE is byte-identical to the update asset.
+    # Verify the portable EXE is byte-identical to the freshly compiled executable.
     $zip = [IO.Compression.ZipFile]::OpenRead((Join-Path $upload $portableName))
     try {
         $entry = $zip.GetEntry('CursorAura.exe'); $stream = $entry.Open()
         try { $zipHash = (Get-FileHash -InputStream $stream -Algorithm SHA256).Hash.ToLowerInvariant() } finally { $stream.Dispose() }
-        if ($zipHash -ne $hash -or $entry.Length -ne $asset.Length) { throw 'Portable EXE does not match update EXE.' }
+        if ($zipHash -ne $exeHash -or $entry.Length -ne $asset.Length) { throw 'Portable EXE does not match update EXE.' }
     } finally { $zip.Dispose() }
     $generated = Get-Content -LiteralPath (Join-Path $upload 'latest.json') -Raw | ConvertFrom-Json
-    if ($generated.version -ne $version -or $generated.sha256 -ne $hash -or $generated.size -ne $asset.Length) { throw 'Generated update manifest mismatch.' }
+    if ($generated.version -ne $version -or $generated.package.sha256 -ne $hash -or $generated.package.size -ne $package.Length -or $generated.package.asset -ne $portableName) { throw 'Generated update manifest mismatch.' }
     Assert-ProjectPath $upload; Assert-ProjectPath $out
     Move-Item -LiteralPath $upload -Destination $out
     Write-Host "`nRelease prepared: $out" -ForegroundColor Green
     Get-ChildItem -LiteralPath $out -File | Select-Object Name,Length | Format-Table -AutoSize
     Write-Host "GitHub Release tag: v$version"
-    Write-Host 'Upload all four files as assets of the same release. Publish only after license and smoke-test review.'
+    Write-Host 'Upload only latest.json and the portable ZIP as release assets.'
 } finally {
     Assert-ProjectPath $stage
     if ((Split-Path -Leaf $stage) -notlike '.release-stage-*') { throw 'Invalid cleanup directory.' }

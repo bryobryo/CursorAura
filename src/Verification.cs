@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Diagnostics;
 using System.Drawing;
 using System.Drawing.Imaging;
@@ -39,6 +39,7 @@ static class Verification
         }
     }
     public static void RunUpdateTests(){
+        UpdatePackageTests.Run();
         Assert(UpdateService.ManifestUrl=="https://github.com/bryobryo/CursorAura/releases/latest/download/latest.json","Fixed GitHub URL");
         Assert(UpdateService.ParseManifest("{\"version\":\"v0.10.0\"}").Version=="0.10.0","Parse manifest");
         Assert(UpdateService.ParseVersion("0.10.0").CompareTo(UpdateService.ParseVersion("0.9.0"))>0,"Numeric version comparison");

@@ -2,11 +2,11 @@
 
 Windows 原生柔光光标工具。将箭头和光晕合成为系统光标，应用后可退出程序，无需后台跟随窗口。
 
-当前版本：**v0.10.1** · Windows 10/11 x64 · .NET Framework 4.8
+当前版本：**v0.10.2** · Windows 10/11 x64 · .NET Framework 4.8
 
 ## 下载与使用
 
-1. 从 [Releases](https://github.com/bryobryo/CursorAura/releases) 下载 `CursorAura-v0.10.1-portable.zip`，完整解压到固定、可写的目录。
+1. 从 [Releases](https://github.com/bryobryo/CursorAura/releases) 下载 `CursorAura-v0.10.2-portable.zip`，完整解压到固定、可写的目录。
 2. 打开 `CursorAura.exe`，保留旁边的 `CursorAura.exe.config`。
 3. 在“主题预览”选择主题及深浅配色，在“外观设置”调整箭头大小、光晕半径、颜色和强度。强度设为 0 可关闭光晕。
 4. 点击底部“应用”使设置生效并保存。默认应用整套 13 种系统指针；取消“应用整套指针主题”则只替换普通箭头。
@@ -14,7 +14,7 @@ Windows 原生柔光光标工具。将箭头和光晕合成为系统光标，应
 
 恢复时点击“恢复系统光标”，或运行 `Restore-Cursor.cmd`。恢复操作会重新加载 Windows 当前指针主题，并关闭登录自动应用。
 
-首次使用源码包，可双击 `Build-and-Run.cmd` 编译并运行。便携包用户直接运行 EXE 即可。
+从源码构建时，可双击 `Build-and-Run.cmd` 编译并运行。便携包用户直接运行 EXE 即可。
 
 ## 功能
 
@@ -36,13 +36,15 @@ Windows 原生柔光光标工具。将箭头和光晕合成为系统光标，应
 
 忙碌、后台工作目前使用静态帧。
 
+> 从 v0.10.1 升级：请手动下载 v0.10.2 便携包并解压覆盖。旧版只支持 EXE 更新；新版清单会引导旧版前往发布页。v0.10.2 及以后可直接安装 ZIP 更新。
+
 ## 登录自动应用与更新
 
 先应用一次外观，再在“设置”页勾选“登录 Windows 时自动应用”。它只在登录时运行一次，不常驻、不联网。移动程序目录后，重新应用外观或重新勾选该设置以更新路径。
 
-自动检查更新默认关闭，可在“设置”页开启或手动检查。安装更新前先应用需要保留的外观修改。更新会校验版本、文件大小和 SHA-256，并保留旧 EXE 备份。
+自动检查更新默认关闭，可在“设置”页开启或手动检查。安装更新前先应用需要保留的外观修改。更新会校验版本、文件大小和 SHA-256，并保留旧文件备份。
 
-配置保存于 `%LOCALAPPDATA%\BeautiMouseNative`，沿用旧版目录以保留设置。更新只替换 EXE，运行时配置文件需保留在旁边。
+配置保存于 `%LOCALAPPDATA%\BeautiMouseNative`，沿用旧版目录以保留设置。v0.10.2 起更新下载便携 ZIP，校验后解压安装程序、运行时配置和附带说明文件。旧文件保留在程序目录内的 `CursorAura-backup-*` 文件夹，安装或启动失败时回滚本次替换。
 
 ## 常见问题
 
@@ -64,10 +66,10 @@ Windows 原生柔光光标工具。将箭头和光晕合成为系统光标，应
 .\Prepare-Release.ps1 -VerifyLayout
 ```
 
-发布目录：`release-v0.10.1/`。包含 EXE、更新清单、便携 ZIP 和完整源码 ZIP。
+发布目录：`release-v0.10.2/`。仅包含 `latest.json` 和便携 ZIP。源码可从仓库对应版本标签获取。
 
 [开发、验证与发布说明](docs/DEVELOPMENT.md) · [资源来源与再生成](docs/RESOURCES.md)
 
 ## 许可
 
-原创源码、脚本及原创资源采用 [MIT](LICENSE)。第三方主题保留各自许可，详见 [NOTICE](NOTICE)、`assets/*-notice.txt` 和 `third_party/`；MIT 不覆盖第三方素材。发布包附带授权说明，源码包保留上游素材与转换工具。
+原创源码、脚本及原创资源采用 [MIT](LICENSE)。第三方主题保留各自许可，详见 [NOTICE](NOTICE)、`assets/*-notice.txt` 和 `third_party/`；MIT 不覆盖第三方素材。发布包附带授权说明，源码仓库保留上游素材与转换工具。
